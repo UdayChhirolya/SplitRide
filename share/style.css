@@ -1,0 +1,47 @@
+:root {
+  --bg: #F2F2EE; --surface: #FFFFFF; --text: #0F110F; --soft: #62665F; --faint: #9A9E97;
+  --brand: #1F7A4D; --brandSoft: rgba(31,122,77,.10); --line: rgba(15,17,15,.08); --shadow: 0 10px 40px rgba(15,17,15,.16);
+  --viewer: #2F7BE0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0D0F0E; --surface: #171A18; --text: #F2F3F0; --soft: #A5AAA2; --faint: #6E736B; --brandSoft: rgba(59,226,139,.12); --line: rgba(255,255,255,.08); --shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .leaflet-tile-pane { filter: brightness(.72) contrast(1.05) saturate(.8); }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+#map { position: fixed; inset: 0; z-index: 0; background: var(--bg); }
+.top { position: fixed; top: calc(env(safe-area-inset-top) + 12px); left: 12px; right: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.brand, .status { pointer-events: auto; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 6px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); font-weight: 600; font-size: 14px; }
+.status { padding: 0 14px; font-weight: 500; font-size: 13px; color: var(--soft); }
+.logo { width: 26px; height: 26px; border-radius: 8px; background: var(--brand); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.status.on .dot { background: #22C55E; animation: pulse 1.6s infinite; }
+.status.on { color: var(--text); }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 100% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: var(--shadow); padding: 8px 20px calc(env(safe-area-inset-bottom) + 18px); max-width: 560px; margin: 0 auto; }
+.grabber { width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+.kicker { margin: 0; color: var(--soft); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+h1 { margin: 4px 0 14px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--bg); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.label { font-size: 12px; color: var(--soft); font-weight: 500; }
+.value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.value small { font-size: 12px; color: var(--soft); font-weight: 600; margin-left: 2px; }
+.eta { margin-top: 10px; background: var(--brandSoft); color: var(--text); border-radius: 14px; padding: 12px 14px; font-size: 15px; font-weight: 500; }
+.eta b { color: var(--brand); }
+.meet { margin-top: 12px; display: grid; gap: 8px; }
+.btn { appearance: none; border: 0; border-radius: 26px; height: 50px; font: inherit; font-size: 16px; font-weight: 600; width: 100%; cursor: pointer; }
+.btn.primary { background: var(--brand); color: #fff; }
+.btn.primary.on { background: var(--bg); color: var(--text); }
+.btn.ghost { background: transparent; color: var(--brand); height: 40px; margin-top: 4px; font-size: 15px; }
+.note { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.4; }
+.nameRow input { width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 0 14px; font: inherit; font-size: 16px; }
+.endIcon { width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 28px; font-weight: 700; margin: 6px 0 10px; }
+.endIcon.muted { background: var(--faint); }
+.bike { width: 54px; height: 36px; background: url(ride-bike.png) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); transform-origin: 50% 92%; transition: transform .8s ease-out; will-change: transform; }
+.tip { margin-top: 12px; }
+.pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.pin.dest { background: #10231A; }
+.pin.viewer { background: var(--viewer); }
+.leaflet-control-attribution { font-size: 9px; }

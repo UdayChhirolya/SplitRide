@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplitRide · Split the fuel, not the friendship</title>
+<meta name="description" content="SplitRide: an Android app for two flatmates who share one bike. GPS ride tracking, a shared fuel tank and a fair petrol split. Built by Uday Chhirolya.">
+<link rel="icon" href="media/icon.png">
+<style>
+:root{--bg:#F7F7F5;--card:#fff;--text:#171918;--muted:#5d625c;--brand:#1F7A4D;--line:#e4e5e1}
+@media (prefers-color-scheme:dark){:root{--bg:#0B0C0B;--card:#161816;--text:#F2F3F0;--muted:#a3a8a1;--brand:#3DBE7E;--line:#262826}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:56px 22px 80px}
+header{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;color:var(--brand)}
+.brand img{width:44px;height:44px;border-radius:12px}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:22px 0 14px}
+.lead{color:var(--muted);font-size:19px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--card)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+video{width:100%;border-radius:24px;border:1px solid var(--line);background:#000;display:block}
+h2{font-size:28px;letter-spacing:-.02em;margin:72px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:15.5px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.shots img{height:440px;border-radius:18px;border:1px solid var(--line);scroll-snap-align:start}
+.stack{color:var(--muted)}
+footer{margin-top:72px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+footer a,.stack a{color:var(--brand)}
+@media (max-width:760px){header{grid-template-columns:1fr}.shots img{height:360px}}
+</style>
+</head>
+<body><main>
+<header>
+  <div>
+    <div class="brand"><img src="media/icon.png" alt="">SplitRide</div>
+    <h1>Split the fuel,<br>not the friendship.</h1>
+    <p class="lead">One bike, two riders, one shared tank. SplitRide records each rider's distance with the phone's GPS, keeps an estimate of the fuel left, warns before the bike runs dry, and splits petrol by what each person paid and what each person actually rode.</p>
+    <div class="btns">
+      <a class="btn primary" href="#demo">Watch the demo</a>
+      <a class="btn" href="https://github.com/UdayChhirolya/SplitRide">View the code on GitHub</a>
+    </div>
+  </div>
+  <video id="demo" src="media/splitride-demo.mp4" poster="media/splitride-demo-cover.jpg" controls playsinline preload="metadata"></video>
+</header>
+
+<h2>What it does</h2>
+<div class="grid">
+  <div class="card"><h3>Rides record themselves</h3><p>A ride starts once the speed stays above about 15 km/h, so walking doesn't count. Afterwards you confirm it: bike, not the bike, or together.</p></div>
+  <div class="card"><h3>One shared tank</h3><p>Fuel left, range in km and mileage, with a low-fuel warning set to the distance of your nearest petrol pump.</p></div>
+  <div class="card"><h3>A fair split</h3><p>Every refill and ride goes into one ledger. Together rides are split 50/50. See who owes whom and mark it paid.</p></div>
+  <div class="card"><h3>Auto live share</h3><p>Send one link once. Every ride shows live on a map in any browser, and nothing shows between rides.</p></div>
+  <div class="card"><h3>Bike tools</h3><p>Parking spot saved after each ride, bike papers offline, eChallan check, odometer check, care and problem notes.</p></div>
+  <div class="card"><h3>Reports</h3><p>Monthly report, CSV export, ride story images to share, and a home-screen fuel widget.</p></div>
+</div>
+
+<h2>Screenshots</h2>
+<div class="shots">
+  <img src="media/screenshots/01-home.png" alt="Home screen with range and tank">
+  <img src="media/screenshots/02-live.png" alt="Live ride">
+  <img src="media/screenshots/05-money.png" alt="Who owes whom">
+  <img src="media/screenshots/06-fuel.png" alt="Fuel">
+  <img src="media/screenshots/03-ride.png" alt="Ride details">
+  <img src="media/screenshots/04-story.png" alt="Ride story">
+  <img src="media/screenshots/07-live-share.png" alt="Auto live share">
+</div>
+
+<h2>Built with</h2>
+<p class="stack">React Native and Expo (SDK 58), TypeScript, Expo Router, Zustand, Supabase (Postgres with row level security, RPCs, an Edge Function for push), background GPS with an Android foreground service, OpenStreetMap and Leaflet. Android app in Google Play closed testing. Source: <a href="https://github.com/UdayChhirolya/SplitRide">github.com/UdayChhirolya/SplitRide</a></p>
+
+<footer>Designed and built by <a href="https://github.com/UdayChhirolya">Uday Chhirolya</a> · B.Tech CSE, GL Bajaj Institute of Technology &amp; Management</footer>
+</main></body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#1F7A4D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Live ride · SplitRide</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="map" aria-label="Map of the ride"></div>
+
+  <header class="top">
+    <div class="brand"><span class="logo">S</span><span>SplitRide</span></div>
+    <div id="status" class="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+  </header>
+
+  <section id="sheet" class="sheet" aria-live="polite">
+    <div class="grabber"></div>
+    <div id="live" hidden>
+      <p class="kicker" id="kicker"></p>
+      <h1 id="headline"></h1>
+      <div class="stats">
+        <div class="stat"><span class="label">Speed</span><span class="value" id="speed">—</span></div>
+        <div class="stat"><span class="label">Riding</span><span class="value" id="elapsed">—</span></div>
+        <div class="stat"><span class="label">Distance</span><span class="value" id="dist">—</span></div>
+      </div>
+      <div id="eta" class="eta" hidden></div>
+      <div class="meet" id="meet">
+        <button id="meetBtn" class="btn primary" type="button">Share my location to meet</button>
+        <p class="note" id="meetNote">Optional. Only while this ride is live, then it's deleted. You'll see how far apart you are.</p>
+        <div id="nameRow" class="nameRow" hidden>
+          <input id="name" maxlength="30" placeholder="Your name (optional)" autocomplete="given-name" />
+        </div>
+      </div>
+      <button id="follow" class="btn ghost" type="button">Follow the bike</button>
+    </div>
+
+    <div id="ended" hidden>
+      <div id="endIcon" class="endIcon">✓</div>
+      <h1 id="endTitle"></h1>
+      <p class="note" id="endNote"></p>
+    </div>
+
+    <div id="idle" hidden>
+      <p class="kicker" id="idleKicker">Live link</p>
+      <h1 id="idleTitle">Not riding right now</h1>
+      <p class="note" id="idleNote">Keep this page. It shows the ride live, on its own, as soon as the next ride starts.</p>
+      <div id="idleLast" class="eta" hidden></div>
+      <p class="note tip" id="idleTip">Tip: on iPhone, tap Share → Add to Home Screen to open it in one tap.</p>
+    </div>
+
+    <div id="gone" hidden>
+      <div class="endIcon muted">!</div>
+      <h1>This link isn't working</h1>
+      <p class="note">It may have expired or been stopped. Live links work only during a ride.</p>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <provider
+            android:name="expo.modules.storyshare.StoryShareFileProvider"
+            android:authorities="${applicationId}.storyshare"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/story_share_paths" />
+        </provider>
+    </application>
+
+    <!-- Only to see whether Instagram / WhatsApp are installed, so the right button works. -->
+    <queries>
+        <package android:name="com.instagram.android" />
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
+</manifest>
